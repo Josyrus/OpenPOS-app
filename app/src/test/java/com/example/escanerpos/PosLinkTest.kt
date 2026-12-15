@@ -1,5 +1,7 @@
 package com.example.escanerpos
 
+import com.example.escanerpos.data.remote.PosConfig
+import com.example.escanerpos.data.remote.PosLink
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -1,0 +1,17 @@
+package com.example.escanerpos.data.local
+
+import android.content.ContentValues
+import android.database.sqlite.SQLiteDatabase
+
+/** Configuración de la tienda del teléfono: nombre, tema, impresoras, logo… (tabla settings, clave → valor). */
+class SettingsRepository(private val db: PosDatabase) {
+    fun get(key: String, default: String = ""): String =
+        db.readableDatabase.rawQuery("SELECT value FROM settings WHERE key = ?", arrayOf(key)).use { if (it.moveToFirst()) it.getString(0) else default }
+
+    fun set(key: String, value: String) {
+        db.writableDatabase.insertWithOnConflict("settings", null, ContentValues().apply { put("key", key); put("value", value) },
+            SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    val storeName get() = get("store_name", "Mi tienda")
+}

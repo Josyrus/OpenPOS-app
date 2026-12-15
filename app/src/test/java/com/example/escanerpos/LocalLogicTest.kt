@@ -1,15 +1,19 @@
 package com.example.escanerpos
 
-import com.example.escanerpos.local.CartLine
-import com.example.escanerpos.local.Label
-import com.example.escanerpos.local.Money
-import com.example.escanerpos.local.Passwords
-import com.example.escanerpos.local.Receipt
-import com.example.escanerpos.local.Role
-import com.example.escanerpos.local.Ticket
-import com.example.escanerpos.local.addToCart
-import com.example.escanerpos.local.cartTotal
-import com.example.escanerpos.local.parseQuantity
+import com.example.escanerpos.domain.model.CartLine
+import com.example.escanerpos.domain.print.Label
+import com.example.escanerpos.domain.print.M110
+import com.example.escanerpos.domain.print.PrinterModels
+import com.example.escanerpos.domain.Money
+import com.example.escanerpos.domain.Passwords
+import com.example.escanerpos.domain.print.Raster
+import com.example.escanerpos.domain.print.Receipt
+import com.example.escanerpos.domain.model.Role
+import com.example.escanerpos.domain.model.Ticket
+import com.example.escanerpos.domain.model.addToCart
+import com.example.escanerpos.domain.model.cartTotal
+import com.example.escanerpos.domain.initials
+import com.example.escanerpos.domain.parseQuantity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -85,5 +89,58 @@ class LocalLogicTest {
         // GS k 73 (CODE128) con largo = "{B" + 13 dígitos, dos veces (dos copias)
         val barcode = byteArrayOf(0x1D, 0x6B, 73, 15, '{'.code.toByte(), 'B'.code.toByte()) + "2000000000015".toByteArray()
         assertEquals(2, text.windowed(barcode.size).count { it == String(barcode, Charsets.US_ASCII) })
+    }
+
+    @Test fun rasterAndTicketHeader() {
+        // 10×2 puntos: renglón de 2 bytes; negro en x=0 y x=9 del primer renglón.
+        val r = Raster.escPos(10, 2) { x, y -> y == 0 && (x == 0 || x == 9) }
+        assertEquals(listOf(0x1D, 0x76, 0x30, 0, 2, 0, 2, 0, 0x80, 0x40, 0, 0), r.map { it.toInt() and 0xFF })
+        val t = Ticket("Tienda", 1, "hoy", "Ana", listOf(CartLine(0, "Pan", 100, false, 1.0)), 100)
+        val plain = String(Receipt.escPos(t, 32), Charsets.US_ASCII)
+        val corner = String(Receipt.escPos(t, 32, r, nameInHeader = true), Charsets.US_ASCII)
+        assertTrue(plain.contains("Tienda\n"))
+        assertFalse(corner.contains("Tienda\n")) // el nombre ya va en la imagen
+        assertTrue(String(Receipt.escPos(t, 32, r), Charsets.US_ASCII).contains("Tienda\n"))
+    }
+
+    @Test fun ditherKeepsShades() {
+        val n = 40 // 40×40: el error también baja al renglón siguiente
+        fun share(g: Int) = Raster.dither(n, n, IntArray(n * n) { g }).count { it }.toDouble() / (n * n)
+        assertEquals(0.0, share(255), 0.0)   // blanco: sin puntos
+        assertEquals(1.0, share(0), 0.0)     // negro: todo
+        assertEquals(0.5, share(128), 0.05)  // gris medio: la mitad, no todo blanco como con umbral
+        assertEquals(0.75, share(64), 0.05)
+    }
+
+    @Test fun productInitials() {
+        assertEquals("RC", initials("Refresco de cola 600 ml"))
+        assertEquals("J", initials("Jitomate"))
+        assertEquals("QO", initials("  queso oaxaca "))
+        assertEquals("C", initials("De la casa"))   // "de" y "la" no cuentan
+        assertEquals("M", initials("600 ml"))       // los números no
+        assertEquals("1", initials("123"))          // solo números: el primero
+        assertEquals("", initials(""))
+    }
+
+    @Test fun m110Job() {
+        val r = Raster.escPos(8, 1) { x, _ -> x == 0 }
+        val one = listOf(0x1B, 0x4E, 0x0D, 5, 0x1B, 0x4E, 0x04, 10, 0x1F, 0x11, 0x0A) +
+            listOf(0x1D, 0x76, 0x30, 0, 1, 0, 1, 0, 0x80) + listOf(0x1F, 0xF0, 0x05, 0x00, 0x1F, 0xF0, 0x03, 0x00)
+        assertEquals(one, M110.job(r, 1).map { it.toInt() and 0xFF })
+        assertEquals(one + one, M110.job(r, 2).map { it.toInt() and 0xFF }) // cada copia completa
+    }
+
+    @Test fun printerModels() {
+        assertEquals(32, PrinterModels.receiptChars(58))
+        assertEquals(48, PrinterModels.receiptChars(80))
+        assertTrue(PrinterModels.isPrinterClass(0x0680))    // imagen + impresora
+        assertTrue(PrinterModels.isPrinterClass(0x040680))  // con bits de servicio
+        assertFalse(PrinterModels.isPrinterClass(0x0620))   // imagen pero cámara
+        assertFalse(PrinterModels.isPrinterClass(0x0404))   // audífonos
+        assertFalse(PrinterModels.isPrinterClass(0x1F00))   // sin categoría (algunas impresoras baratas)
+        assertEquals(40 to 25, PrinterModels.labelSize("40x25"))
+        assertNull(PrinterModels.labelSize("60x30")) // más ancha que el cabezal
+        assertNull(PrinterModels.labelSize("40x"))
+        assertNull(PrinterModels.labelSize("abc"))
     }
 }
