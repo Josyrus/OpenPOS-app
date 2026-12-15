@@ -1,0 +1,35 @@
+# Compilación (Gradle y Kotlin la regeneran)
+build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx
+/captures
+
+# Propio de cada computadora: ruta del SDK de Android
+local.properties
+
+# Android Studio: solo se comparte lo del proyecto, no lo de cada usuario
+*.iml
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/runConfigurations.xml
+
+# Lo que se instala o se publica: se genera desde el código
+*.apk
+*.aab
+/app/release/
+/app/debug/
+output-metadata.json
+
+# Llaves para firmar la app: nunca en git
+*.jks
+*.keystore
+keystore.properties
+
+# Basura del sistema y de depuración
+.DS_Store
+Thumbs.db
+*.hprof
+*.log
