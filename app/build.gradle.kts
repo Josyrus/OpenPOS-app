@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.escanerpos"
+    namespace = "com.josyrus.openpos"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.escanerpos"
+        applicationId = "com.josyrus.openpos"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

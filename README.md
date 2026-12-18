@@ -9,6 +9,28 @@ App Android (Kotlin + Jetpack Compose) de OpenPOS. Funciona de dos maneras:
 
 Imprime recibos y etiquetas por Bluetooth: ESC/POS y Phomemo M110.
 
+La primera vez pregunta en qué modo trabajar; se puede cambiar después sin perder los datos del teléfono.
+
+## Conectar con la PC
+
+1. En OpenPOS (escritorio), como administrador: **Configuración de tienda → Escáner de teléfono → Mostrar código QR**.
+2. En la app: **Configuración → Escanear código QR del POS**, e inicia sesión con tu usuario y contraseña de OpenPOS.
+
+Teléfono y computadora deben estar en el mismo wifi. El QR lleva la dirección, la llave de emparejamiento y la huella
+del certificado: la app solo habla con esa PC, cifrado. El teléfono funciona mientras esa persona tenga la sesión
+abierta en la computadora, y con los mismos permisos (un vendedor no suma inventario ni edita productos).
+
+## Devoluciones
+
+Se escanea el producto, se escribe la cantidad y el **número de venta** (obligatorio, viene en el ticket). La PC
+revisa que el producto y la cantidad estén en esa venta y reembolsa lo que se pagó, con descuentos. Si el producto
+entró en una promoción tipo 2x1, hay que devolver la promoción completa: la PC responde qué productos faltan.
+
+## Impresoras
+
+En **Impresoras** se emparejan por Bluetooth una impresora de recibos (ESC/POS, 58 u 80 mm) y una de etiquetas
+(Phomemo M110). El logo del recibo se convierte a blanco y negro con tramado.
+
 ## Compilar y probar
 
 ```sh
@@ -18,12 +40,27 @@ Imprime recibos y etiquetas por Bluetooth: ESC/POS y Phomemo M110.
 
 Requiere Android 7.0 o más nuevo (minSdk 24).
 
+## Idiomas
+
+Español, inglés, portugués, francés y chino. Sale en el idioma del teléfono (si no es uno de esos, en español) y se
+cambia en Ajustes → Idioma o en Configuración (modo con PC); la elección se guarda en el teléfono.
+
+Los textos están en `res/values/strings.xml` (español, el idioma por defecto) y en `values-en`, `-pt`, `-fr` y
+`-zh`, con la misma clave en todos (`sell_charge_amount`, `waiter_menu_empty`…). En pantallas se usan con
+`stringResource(R.string.…)`; en ViewModels, impresión y red, con `AppStrings` (`strings(R.string.…)`), que el
+`AppContainer` da con el idioma elegido. `I18nTest` falla si un idioma no tiene alguna clave o cambia sus `%1$s`.
+
+Los avisos del POS de escritorio traen su clave en la cabecera `X-Msg` (`key=TABLE_TAKEN&arg=Mesa%203&arg=Luis`);
+`PosMessages` busca el texto `pos_…` en `PosMessageTexts.kt`. Si el POS manda una clave que esta versión no conoce,
+se muestra el texto en español que trae la respuesta. Si agregas un aviso en el POS, agrega su `pos_…` en los cinco
+`strings.xml` y en `PosMessageTexts.kt`: `I18nTest` lo revisa leyendo `../OpenPOS/src` cuando esa carpeta existe.
+
 ## Arquitectura
 
 MVVM por capas. Cada clase hace una sola cosa. Si necesita otra cosa, la recibe ya hecha en su constructor; no la crea ella.
 
 ```
-app/src/main/java/com/example/escanerpos/
+app/src/main/java/com/josyrus/openpos/
 ├── OpenPosApp.kt        Application: crea el AppContainer una sola vez
 ├── MainActivity.kt      solo ventana, tema y AppRoot
 ├── di/                  AppContainer: arma todas las dependencias (inyección manual)
@@ -78,3 +115,15 @@ app/src/main/java/com/example/escanerpos/
 3. Crea `ui/<sección>/MiScreen.kt`. Obtiene el ViewModel con `appViewModel { MiViewModel(it.…) }` y solo pinta.
 4. Muéstrala desde quien navega (`LocalApp`, `PcApp`…) dentro de un `ScreenScope`.
 5. Si tiene reglas de negocio, ponlas en `domain/` y pruébalas en `app/src/test/`.
+
+## Créditos y licencia
+
+Copyright (C) 2026 josyrus
+
+OpenPOS-App es software libre: puedes redistribuirlo y modificarlo bajo los términos de la
+[Licencia Pública General de GNU](LICENSE), versión 3 o (a tu elección) cualquier versión posterior, publicada
+por la Free Software Foundation (GPL-3.0-or-later). Quien distribuya la app o una versión modificada debe entregar
+también su código fuente bajo la misma licencia. Se distribuye sin ninguna garantía.
+
+Las tecnologías de terceros (Kotlin, Jetpack Compose, ZXing…) y sus licencias están en `CREDITOS.txt` del repo
+de escritorio (`OpenPOS`), sección *OpenPOS-App*.

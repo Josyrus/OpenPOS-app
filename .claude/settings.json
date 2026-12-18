@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./build/**)",
+      "Read(./app/build/**)",
+      "Read(./.gradle/**)",
+      "Read(./.kotlin/**)",
+      "Read(./.idea/**)",
+      "Read(./gradle/wrapper/**)",
+      "Read(./app/src/main/res/mipmap-*/**)"
+    ]
+  }
+}
