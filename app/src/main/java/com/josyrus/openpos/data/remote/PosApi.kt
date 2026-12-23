@@ -48,6 +48,10 @@ class PosApi(private val client: PosHttpClient, val config: PosConfig, private v
     /** [of]: cuántos renglones se veían; si la preorden cambió, el POS no quita el equivocado. */
     suspend fun removeRequestLine(id: Int, request: Int, line: Int, of: Int) = call("/mesa/quitar",
         mapOf("id" to id.toString(), "req" to request.toString(), "linea" to line.toString(), "de" to of.toString()), "POST", contentType = json)
+    // --- Cocinero (restaurante)
+    suspend fun kitchen(id: Int) = call("/cocina", mapOf("id" to id.toString()), contentType = json)
+    suspend fun markDone(id: Int, item: Int) = call("/cocina/listo", mapOf("id" to id.toString(), "item" to item.toString()), "POST", contentType = json)
+
     suspend fun setRequestNote(id: Int, request: Int, line: Int, of: Int, note: String) = call("/mesa/nota",
         mapOf("id" to id.toString(), "req" to request.toString(), "linea" to line.toString(), "de" to of.toString(), "nota" to note), "POST",
         contentType = json)

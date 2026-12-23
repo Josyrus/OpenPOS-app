@@ -31,3 +31,14 @@ object Passwords {
         return MessageDigest.isEqual(actual, runCatching { unhex(p[3]) }.getOrDefault(ByteArray(0)))
     }
 }
+
+/** Tras 5 fallos seguidos, 30 s sin intentos. */
+class LoginLock(private val now: () -> Long = System::currentTimeMillis) {
+    private var failures = 0
+    private var until = 0L
+    @get:Synchronized val locked get() = now() < until
+    @Synchronized fun record(ok: Boolean) {
+        failures = if (ok) 0 else failures + 1
+        if (failures >= 5) { failures = 0; until = now() + 30_000 }
+    }
+}

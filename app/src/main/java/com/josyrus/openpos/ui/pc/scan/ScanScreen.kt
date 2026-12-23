@@ -2,7 +2,6 @@ package com.josyrus.openpos.ui.pc.scan
 
 import androidx.compose.ui.res.stringResource
 import com.josyrus.openpos.R
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -36,10 +35,10 @@ import com.josyrus.openpos.ui.common.appViewModel
 import com.josyrus.openpos.ui.components.Panel
 import com.josyrus.openpos.ui.components.Thumb
 import com.josyrus.openpos.ui.components.ToastHost
-import com.josyrus.openpos.ui.scanner.BarcodeScan
-import com.journeyapps.barcodescanner.ScanContract
+import com.josyrus.openpos.store.rememberProductScanner
 import com.josyrus.openpos.ui.theme.PosAlt
 import com.josyrus.openpos.ui.theme.PosBorder
+import com.josyrus.openpos.ui.theme.PosDanger
 import com.josyrus.openpos.ui.theme.PosError
 import com.josyrus.openpos.ui.theme.PosGreen
 import com.josyrus.openpos.ui.theme.PosGreenDark
@@ -54,8 +53,8 @@ fun ScanScreen(api: PosApi, userName: String, onLoggedOut: () -> Unit) {
     var photoCode by rememberSaveable { mutableStateOf<String?>(null) } // sobrevive si Android recrea la app al volver de la cámara
 
     // ZXing: cámara propia, sin Google Play services. Pide el permiso de cámara la primera vez.
-    val scanPrompt = stringResource(R.string.scanner_point_at_barcode)
-    val scanner = rememberLauncherForActivityResult(ScanContract()) { result -> result.contents?.let { vm.onCode(it) } }
+    // Sin pitido: lo da la respuesta del POS.
+    val scan = rememberProductScanner(stringResource(R.string.scanner_point_at_barcode), beep = false, vm::onCode)
     val takePhoto = rememberCameraCapture("producto.jpg", onResult = { saved, file ->
         val code = photoCode
         photoCode = null
@@ -82,7 +81,7 @@ fun ScanScreen(api: PosApi, userName: String, onLoggedOut: () -> Unit) {
             }
 
             if (vm.pcOffline) {
-                Box(Modifier.fillMaxWidth().background(PosError, RoundedCornerShape(8.dp)).padding(16.dp)) {
+                Box(Modifier.fillMaxWidth().background(PosDanger, RoundedCornerShape(8.dp)).padding(16.dp)) {
                     Column {
                         Text(stringResource(R.string.scan_pos_offline), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         Text(stringResource(R.string.scan_open_openpos_hint, vm.ip),
@@ -90,7 +89,7 @@ fun ScanScreen(api: PosApi, userName: String, onLoggedOut: () -> Unit) {
                     }
                 }
             } else if (vm.notAtWorkstation) {
-                Box(Modifier.fillMaxWidth().background(PosError, RoundedCornerShape(8.dp)).padding(16.dp)) {
+                Box(Modifier.fillMaxWidth().background(PosDanger, RoundedCornerShape(8.dp)).padding(16.dp)) {
                     Column {
                         Text(stringResource(R.string.scan_not_at_workstation), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         Text(stringResource(R.string.scan_sign_in_hint, userName), color = Color.White, fontSize = 14.sp)
@@ -172,7 +171,7 @@ fun ScanScreen(api: PosApi, userName: String, onLoggedOut: () -> Unit) {
         // Botón tipo píldora sobre la barra de navegación del sistema (gestos o 3 botones), sin tocarla.
         Button(
             onClick = { // un toque = un código
-                scanner.launch(BarcodeScan.product(beep = false, scanPrompt)) // el pitido lo da la respuesta del POS
+                scan()
             },
             enabled = !vm.busy && !vm.notAtWorkstation && !vm.pcOffline,
             shape = RoundedCornerShape(32.dp),

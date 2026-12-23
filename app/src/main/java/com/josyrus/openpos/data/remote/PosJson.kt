@@ -8,6 +8,7 @@ import com.josyrus.openpos.domain.pc.Suggestion
 import com.josyrus.openpos.domain.pc.TicketLine
 import com.josyrus.openpos.domain.waiter.CustomerRequest
 import com.josyrus.openpos.domain.waiter.DraftLine
+import com.josyrus.openpos.domain.waiter.KitchenItem
 import com.josyrus.openpos.domain.waiter.MenuItem
 import com.josyrus.openpos.domain.waiter.OrderDraft
 import com.josyrus.openpos.domain.waiter.RequestLine
@@ -27,6 +28,7 @@ object PosJson {
     fun login(text: String): Pair<String, String>? = runCatching { JSONObject(text).let { it.getString("token") to it.getString("user") } }.getOrNull()
 
     fun isRestaurant(text: String) = runCatching { JSONObject(text).optBoolean("restaurant") }.getOrDefault(false)
+    fun isCook(text: String) = runCatching { JSONObject(text).optBoolean("cook") }.getOrDefault(false)
     fun canManageProducts(text: String) = runCatching { JSONObject(text).getBoolean("canManageProducts") }.getOrDefault(false)
 
     fun ticket(text: String): PcTicket? = runCatching {
@@ -61,7 +63,7 @@ object PosJson {
             WaiterTable(o.getInt("id"), o.getString("name"), o.getInt("seats"), o.getString("status"), o.optString("waiter"),
                 o.optInt("guests"), o.optDouble("total", 0.0), o.optBoolean("mine"), o.optInt("joinedTo", -1),
                 o.optString("joinedToName"), o.optInt("requests"), o.optBoolean("waiting"), o.optInt("requestsVersion"),
-                o.optDouble("pendingTotal", 0.0))
+                o.optDouble("pendingTotal", 0.0), o.optInt("kitchenPending"))
         }
     }.getOrNull()
 
@@ -70,6 +72,13 @@ object PosJson {
         val o = JSONObject(text)
         requests(o) to o.getJSONArray("items").map { sentItem ->
             OrderDraft.sentLine(sentItem.getDouble("qty").toLong(), sentItem.getString("title"), sentItem.getDouble("price"), sentItem.optString("note"))
+        }
+    }.getOrNull()
+
+    /** /cocina: todo lo pedido en la mesa, con lo ya terminado. */
+    fun kitchen(text: String): List<KitchenItem>? = runCatching {
+        JSONObject(text).getJSONArray("items").map {
+            KitchenItem(it.getInt("id"), it.getString("title"), it.getDouble("qty").toInt(), it.optString("note"), it.optBoolean("done"))
         }
     }.getOrNull()
 

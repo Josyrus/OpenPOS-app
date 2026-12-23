@@ -31,7 +31,7 @@ import com.josyrus.openpos.ui.theme.PosGreenDark
 
 @Composable
 fun LocalLoginScreen(onUsePc: () -> Unit, onLoggedIn: (LocalUser) -> Unit) {
-    val vm = appViewModel { LocalLoginViewModel(it.users, it.strings) }
+    val vm = appViewModel { LocalLoginViewModel(it.users, it.loginLock, it.strings) }
     Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LogoImage(96.dp, Modifier.align(Alignment.CenterHorizontally))

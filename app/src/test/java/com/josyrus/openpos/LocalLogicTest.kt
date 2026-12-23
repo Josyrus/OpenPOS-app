@@ -9,6 +9,7 @@ import com.josyrus.openpos.domain.Passwords
 import com.josyrus.openpos.domain.print.Raster
 import com.josyrus.openpos.domain.print.Receipt
 import com.josyrus.openpos.domain.model.Role
+import com.josyrus.openpos.domain.model.Perm
 import com.josyrus.openpos.domain.model.Ticket
 import com.josyrus.openpos.domain.model.addToCart
 import com.josyrus.openpos.domain.model.cartTotal
@@ -52,13 +53,23 @@ class LocalLogicTest {
     }
 
     @Test fun permisosComoEnLaPc() {
-        assertTrue(Role.Admin.canManage(Role.Gerente))
-        assertTrue(Role.Gerente.canManage(Role.Vendedor))
-        assertFalse(Role.Gerente.canManage(Role.Admin))
-        assertFalse(Role.Gerente.canManage(Role.Gerente))
-        assertFalse(Role.Vendedor.canManageProducts)
-        assertFalse(Role.Gerente.canEditStore)
-        assertEquals(listOf(Role.Vendedor), Role.Gerente.assignable)
+        val gerente = Role.of(1, "Gerente", "ventas,mesas,productos,usuarios") // nombres de antes de separar los permisos
+        val vendedor = Role(2, "Vendedor", Perm.SELL)
+        val cocinero = Role(3, "Cocinero", Perm.KITCHEN)
+        assertTrue(gerente.has(Perm.SELL) && gerente.has(Perm.PRODUCTS) && gerente.has(Perm.USERS))
+        assertTrue(Role.Admin.canAssign(gerente))
+        assertTrue(gerente.canAssign(vendedor))
+        assertFalse(gerente.canAssign(Role.Admin))
+        assertFalse(gerente.canAssign(gerente)) // quien administra usuarios lo nombra el administrador
+        assertFalse(vendedor.has(Perm.PRODUCTS))
+        assertTrue(Role.Admin.has(Perm.ALL) && !Role.Admin.needsAuthorization(Perm.CASH_OUT)) // el administrador siempre los tiene todos
+        assertTrue(cocinero.isCook && !cocinero.canLogInHere)
+        assertFalse(Role(4, "Mixto", Perm.KITCHEN or Perm.TABLES).isCook) // con mesas: pantalla de mesero
+
+        val cajero = Role(5, "Cajero", Perm.SELL or Perm.CASH_OUT, locked = Perm.CASH_OUT)
+        assertTrue(cajero.needsAuthorization(Perm.CASH_OUT) && !cajero.needsAuthorization(Perm.SELL))
+        assertEquals(cajero, Role.of(5, "Cajero", Perm.toText(cajero.perms, cajero.locked))) // el candado sobrevive a guardarse
+        assertEquals(0L, Perm.fromText("desconocido").first)
     }
 
     @Test fun contrasenas() {
@@ -76,6 +87,8 @@ class LocalLogicTest {
         assertTrue(text.lines().all { it.length <= 32 })
         assertTrue(text.contains("Abarrotes Dona Lupe")) // sin acentos para la impresora
         assertTrue(text.contains("Cambio") && text.contains("$2.52"))
+        val shared = Receipt.text(t, 32, TestStrings, accents = true)
+        assertTrue(shared.contains("Abarrotes Doña Lupe") && shared.contains("Jamón de pavo") && shared.lines().all { it.length <= 32 })
         val bytes = Receipt.escPos(t, 32, TestStrings)
         assertEquals(0x1B.toByte(), bytes[0])
         assertTrue(bytes.all { it >= 0 }) // solo ASCII

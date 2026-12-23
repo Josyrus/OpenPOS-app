@@ -11,6 +11,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import com.josyrus.openpos.domain.print.PrinterModels
 import java.util.UUID
@@ -18,6 +20,8 @@ import java.util.UUID
 /** Impresora térmica Bluetooth "clásica" (perfil serie SPP), ya emparejada en Ajustes del teléfono. */
 class BluetoothPrinter(private val context: Context, private val strings: AppStrings) {
     private val SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
+
+    private val turn = Mutex() // una conexión a la vez: dos comandas juntas se estorban
 
     /** Android 12+ pide permiso para ver y usar dispositivos emparejados; antes basta el del manifiesto. */
     val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Manifest.permission.BLUETOOTH_CONNECT else null
@@ -44,7 +48,7 @@ class BluetoothPrinter(private val context: Context, private val strings: AppStr
         val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
             ?: return@withContext strings(R.string.printer_no_bluetooth)
         if (!adapter.isEnabled) return@withContext strings(R.string.printer_turn_on_bluetooth)
-        try {
+        turn.withLock { try {
             adapter.cancelDiscovery() // buscar dispositivos alenta la conexión
             val device = adapter.getRemoteDevice(address)
             val socket = try {
@@ -63,7 +67,7 @@ class BluetoothPrinter(private val context: Context, private val strings: AppStr
             null
         } catch (e: Exception) {
             strings(R.string.printer_print_failed)
-        }
+        } }
     }
 }
 

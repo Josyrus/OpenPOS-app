@@ -27,13 +27,16 @@ class PcSessionViewModel(private val prefs: PosPreferences, private val apiFor: 
     /** Restaurante: solo mesas, carta y ticket; en un restaurante no se escanea. null = todavía no se sabe. */
     var restaurant by mutableStateOf<Boolean?>(null)
         private set
+    /** Cocinero: en vez de la pantalla del mesero, la de cocina. */
+    var cook by mutableStateOf(false)
+        private set
     var waiterOrders = WaiterOrders()
         private set
 
     val api get() = apiFor(config, token)
 
     @get:StringRes val title get() = if (showSettings) R.string.pc_title_settings else if (token.isEmpty()) R.string.common_sign_in_title
-        else if (restaurant == true) R.string.pc_title_waiter else R.string.pc_title_scanner
+        else if (restaurant == true) (if (cook) R.string.pc_title_kitchen else R.string.pc_title_waiter) else R.string.pc_title_scanner
 
     fun setSession(newToken: String, name: String) {
         prefs.setSession(newToken, name)
@@ -62,7 +65,7 @@ class PcSessionViewModel(private val prefs: PosPreferences, private val apiFor: 
             val reply = api.session()
             when {
                 reply.status == 401 -> setSession("", "")
-                reply.ok -> restaurant = PosJson.isRestaurant(reply.text)
+                reply.ok -> { cook = PosJson.isCook(reply.text); restaurant = PosJson.isRestaurant(reply.text) }
                 reply.status != 0 -> restaurant = false // 409: comercio, y en la PC está otra persona
                 else -> delay(3000) // sin conexión: reintenta
             }

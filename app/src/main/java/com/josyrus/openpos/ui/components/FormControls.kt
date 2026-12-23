@@ -8,7 +8,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +21,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.josyrus.openpos.ui.theme.PosBorder
 import com.josyrus.openpos.ui.theme.PosGreen
+import com.josyrus.openpos.ui.theme.PosMuted
+import com.josyrus.openpos.ui.theme.PosSurface
 
 // Controles de formulario con el mismo estilo en toda la app.
 
@@ -29,7 +34,7 @@ fun Field(value: String, onChange: (String) -> Unit, label: String, keyboard: Ke
     OutlinedTextField(value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
         shape = RoundedCornerShape(6.dp), keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-        modifier = modifier)
+        colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = PosSurface, focusedContainerColor = PosSurface), modifier = modifier)
 }
 
 @Composable
@@ -44,6 +49,7 @@ fun BigButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
 fun Switchline(label: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
+        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled,
+            colors = SwitchDefaults.colors(uncheckedTrackColor = PosBorder, uncheckedThumbColor = PosMuted, uncheckedBorderColor = PosMuted))
     }
 }

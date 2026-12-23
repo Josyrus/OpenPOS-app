@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import com.josyrus.openpos.ui.theme.PosAccentStrong
-import com.josyrus.openpos.ui.theme.PosError
 
 /** Aviso corto que entra deslizándose y se va solo; rojo si es error. */
 data class Toast(val text: String, val error: Boolean, val id: Long = System.nanoTime())
@@ -31,7 +30,7 @@ fun ToastHost(toast: Toast?, onGone: () -> Unit, modifier: Modifier = Modifier) 
         shown?.let { t ->
             Text(t.text, color = Color.White, fontSize = 14.sp,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
-                    .background(if (t.error) PosError else PosAccentStrong, RoundedCornerShape(10.dp)).padding(horizontal = 14.dp, vertical = 10.dp))
+                    .background(if (t.error) Color(0xFFC62828) else PosAccentStrong, RoundedCornerShape(10.dp)).padding(horizontal = 14.dp, vertical = 10.dp))
         }
     }
 }

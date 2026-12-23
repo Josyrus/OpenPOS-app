@@ -88,6 +88,11 @@ fun WaiterTicketList(requests: List<CustomerRequest>, draft: List<DraftLine>, se
                     Button(onClick = { onAttend(r, true) }, colors = ButtonDefaults.buttonColors(containerColor = Yellow, contentColor = Color(0xFF1F2A24))) {
                         Text(stringResource(R.string.waiter_confirm_and_send), fontWeight = FontWeight.Bold) }
                     OutlinedButton(onClick = { onAttend(r, false) }) { Text(stringResource(R.string.waiter_discard)) }
+                } else if (r.kind == "cliente") {
+                    // Se identificó antes de tener mesero: el mesero confirma con él que sí está en esta mesa.
+                    Button(onClick = { onAttend(r, true) }, colors = ButtonDefaults.buttonColors(containerColor = Yellow, contentColor = Color(0xFF1F2A24))) {
+                        Text(stringResource(R.string.waiter_confirm_customer), fontWeight = FontWeight.Bold) }
+                    OutlinedButton(onClick = { onAttend(r, false) }) { Text(stringResource(R.string.waiter_discard)) }
                 } else Button(onClick = { onAttend(r, false) }) { Text(stringResource(R.string.waiter_done)) }
             }
         }
@@ -113,10 +118,11 @@ fun WaiterTicketList(requests: List<CustomerRequest>, draft: List<DraftLine>, se
     items(sent) { Text(it, Modifier.padding(vertical = 4.dp), fontSize = 15.sp) }
 }
 
-/** Qué pide el cliente, en el idioma de la app: preorden, retirar platos o complementos con su nota. */
+/** Qué pide el cliente, en el idioma de la app: preorden, retirar platos, confirmar al cliente frecuente o complementos con su nota. */
 @Composable
 private fun requestLabel(r: CustomerRequest) = when (r.kind) {
     "preorden" -> stringResource(R.string.waiter_request_preorder)
     "platos" -> stringResource(R.string.waiter_request_plates)
+    "cliente" -> stringResource(R.string.waiter_request_customer, r.note)
     else -> stringResource(R.string.waiter_request_extras) + if (r.note.isEmpty()) "" else ": ${r.note}"
 }

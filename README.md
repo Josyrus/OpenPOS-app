@@ -5,7 +5,15 @@ App Android (Kotlin + Jetpack Compose) de OpenPOS. Funciona de dos maneras:
 - **Con PC**: es una extensión del POS de escritorio por la red local (HTTPS con el certificado fijado por su huella).
   - **Comercio:** escanear para vender, inventario, devoluciones, fotos, edición de productos y etiquetas.
   - **Restaurante:** modo mesero con mesas, carta, pedidos a cocina y lo que piden los clientes.
-- **Solo en este teléfono**: una tienda completa sin PC (ventas, corte de caja, productos, usuarios, ajustes). Los datos se guardan en SQLite en el teléfono.
+- **Solo en este teléfono**: el mismo punto de venta, sin PC. Los datos se guardan en SQLite en el teléfono.
+  - **Venta:** clientes, descuentos, promociones (% y NxM), vales, pedidos y cotizaciones; efectivo, tarjeta, transferencia (CLABE y CoDi), vales de despensa o mixto.
+  - **Caja:** apertura, entradas y salidas, corte (también a ciegas) y devoluciones por falla o política.
+  - **Catálogo:** compuestos, existencias mínimas, garantía, datos propios, categorías y CSV compatible con el escritorio.
+  - **Restaurante:** mesas, juntar y dividir cuentas, cocina, otros teléfonos como meseros y menú web para clientes con juegos.
+  - **Administración:** roles con permisos y candados (autorización de otra persona), estadísticas, registros y avisos por Telegram.
+
+No está lo que solo tiene sentido en la PC: base central PostgreSQL para varias cajas, impresión en hojas y atajos de teclado.
+El menú web no muestra platillos en 3D.
 
 Imprime recibos y etiquetas por Bluetooth: ESC/POS y Phomemo M110.
 
@@ -33,9 +41,18 @@ En **Impresoras** se emparejan por Bluetooth una impresora de recibos (ESC/POS, 
 
 ## Compilar y probar
 
+Hay dos versiones de la misma app; solo cambia `store/StoreServices.kt`:
+
+| Versión | Para | Escáner de productos | Actualizaciones |
+|---|---|---|---|
+| `play` | Google Play | El de Google (sin permiso de cámara); si no está disponible, ZXing | Aviso dentro de la app |
+| `fdroid` | F-Droid | ZXing | Las da F-Droid |
+
 ```sh
-./gradlew assembleDebug        # APK en app/build/outputs/apk/debug/
-./gradlew testDebugUnitTest    # pruebas unitarias (lógica de dominio, enlace con el POS, pedidos, temas)
+./gradlew assembleFdroidDebug        # APK en app/build/outputs/apk/fdroid/debug/
+./gradlew assemblePlayDebug          # APK en app/build/outputs/apk/play/debug/
+./gradlew bundlePlayRelease          # AAB para subir a Google Play
+./gradlew testFdroidDebugUnitTest    # pruebas unitarias
 ```
 
 Requiere Android 7.0 o más nuevo (minSdk 24).
@@ -70,6 +87,7 @@ app/src/main/java/com/josyrus/openpos/
 │   ├── pc/              modelos del POS de escritorio (ticket, producto, sugerencias)
 │   └── waiter/          mesas, carta, OrderDraft (reglas del pedido por mesa)
 ├── data/
+│   ├── hub/             teléfono central: servidor HTTPS para meseros y cocina, y menú web de clientes
 │   ├── local/           PosDatabase (SQLite) + un repositorio por tabla
 │   ├── prefs/           PosPreferences (modo, sesión, configuración de la PC)
 │   └── remote/          PosHttpClient (transporte), PosApi (rutas), PosJson (parseo), PosLink/PosConfig
@@ -80,7 +98,7 @@ app/src/main/java/com/josyrus/openpos/
     ├── theme/           colores, OpenPOSTheme, ThemeManager
     ├── app/, chooser/   raíz y elección de modo
     ├── pc/              login/, settings/, scan/, waiter/ y PcSessionViewModel
-    ├── local/           onboarding/, login/, sell/, cut/, products/, users/, settings/
+    ├── local/           onboarding/, login/, y una carpeta por sección (sell/, tables/, orders/, returns/, cut/…); Section.kt las lista
     ├── printers/        pestañas de impresoras y botón de imprimir etiqueta
     ├── scanner/         ScanActivity (ZXing) y opciones de escaneo
     └── camera/          tomar foto con permiso de cámara

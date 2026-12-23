@@ -4,6 +4,7 @@ import com.josyrus.openpos.R
 
 /** Clave de cada aviso del POS (cabecera X-Msg) -> su texto en strings.xml. Ver [PosMessages]. */
 internal val POS_MESSAGE_TEXTS = mapOf(
+    "NO_RETURN_PERMISSION" to R.string.pos_no_return_permission,
     "WRONG_PAIRING_KEY" to R.string.pos_wrong_pairing_key,
     "REQUEST_TOO_LARGE" to R.string.pos_request_too_large,
     "UNKNOWN_ROUTE" to R.string.pos_unknown_route,
@@ -11,6 +12,10 @@ internal val POS_MESSAGE_TEXTS = mapOf(
     "TOO_MANY_ATTEMPTS" to R.string.pos_too_many_attempts,
     "WRONG_LOGIN" to R.string.pos_wrong_login,
     "COOK_ROLE_UNSUPPORTED" to R.string.pos_cook_role_unsupported,
+    "KITCHEN_ONLY" to R.string.pos_kitchen_only,
+    "ITEM_ALREADY_DONE" to R.string.pos_item_already_done,
+    "ITEM_DONE" to R.string.pos_item_done,
+    "COOK_KITCHEN_ONLY" to R.string.pos_cook_kitchen_only,
     "LOGIN_REQUIRED" to R.string.pos_login_required,
     "NOT_AT_WORKSTATION" to R.string.pos_not_at_workstation,
     "LOGGED_OUT" to R.string.pos_logged_out,
@@ -30,6 +35,8 @@ internal val POS_MESSAGE_TEXTS = mapOf(
     "PREORDER_UNAVAILABLE" to R.string.pos_preorder_unavailable,
     "REQUEST_HANDLED" to R.string.pos_request_handled,
     "PREORDER_SENT" to R.string.pos_preorder_sent,
+    "CUSTOMER_CONFIRMED" to R.string.pos_customer_confirmed,
+    "CUSTOMER_CONFIRM_FAILED" to R.string.pos_customer_confirm_failed,
     "PREORDER_NOT_PRINTED" to R.string.pos_preorder_not_printed,
     "PREORDER_GONE" to R.string.pos_preorder_gone,
     "PREORDER_CHANGED" to R.string.pos_preorder_changed,
@@ -50,6 +57,7 @@ internal val POS_MESSAGE_TEXTS = mapOf(
     "STOCK_ADDED_GRAMS" to R.string.pos_stock_added_grams,
     "NO_RETURNS_IN_RESTAURANT" to R.string.pos_no_returns_in_restaurant,
     "RETURN_SAVE_FAILED" to R.string.pos_return_save_failed,
+    "RETURN_REJECTED" to R.string.pos_return_rejected, // el motivo llega del POS, en español
     "RETURN_DONE_PIECES" to R.string.pos_return_done_pieces,
     "RETURN_DONE_GRAMS" to R.string.pos_return_done_grams,
     "RETURN_DONE_PROMO" to R.string.pos_return_done_promo,

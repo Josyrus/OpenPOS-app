@@ -54,15 +54,17 @@ import com.josyrus.openpos.ui.components.ViewChoice
 import com.josyrus.openpos.ui.printers.PrinterTabs
 import com.josyrus.openpos.ui.theme.PosGreenLight
 import com.josyrus.openpos.ui.theme.PosThemes
+import com.josyrus.openpos.ui.theme.ThemeManager
 
 /** Nombre guardado de cada color (el mismo que en el POS de escritorio) -> su texto en pantalla. */
-private val themeLabels = mapOf("Verde" to R.string.theme_green, "Verde azulado" to R.string.theme_teal, "Azul" to R.string.theme_blue,
+private val themeLabels = mapOf("Naranja" to R.string.theme_orange, "Rojo" to R.string.theme_red, "Verde" to R.string.theme_green, "Verde azulado" to R.string.theme_teal, "Azul" to R.string.theme_blue,
     "Morado" to R.string.theme_purple, "Vino" to R.string.theme_wine, "Grafito" to R.string.theme_graphite)
 
 /** Tema: color, claro u oscuro, y cuadros o lista al vender. Se guarda en este teléfono. */
 @Composable
 fun ThemeScreen() {
-    val vm = appViewModel { ThemeViewModel(it.theme, it.settings) }
+    val vm = appViewModel { ThemeViewModel(it.theme, it.settings, it::readText) }
+    val pickTheme = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.loadCustom(uri) }
     val theme = vm.theme
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
     verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -81,6 +83,20 @@ fun ThemeScreen() {
                         if (theme == label) Text("✓", color = PosGreenDark, fontWeight = FontWeight.Bold)
                     }
                 }
+                // Tema personalizado: archivo .opostema que solo cambia colores.
+                vm.customName?.let { name ->
+                    val on = theme == ThemeManager.CUSTOM
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { vm.pickTheme(ThemeManager.CUSTOM) }
+                        .background(if (on) PosGreenLight else Color.Transparent).padding(10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Box(Modifier.size(28.dp).background(PosGreen, CircleShape))
+                        Text(name.ifEmpty { stringResource(R.string.theme_custom) }, Modifier.weight(1f), fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
+                        if (on) Text("✓", color = PosGreenDark, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Text(stringResource(R.string.theme_custom_hint), color = PosMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+                OutlinedButton(onClick = { pickTheme.launch(arrayOf("*/*")) }, shape = RoundedCornerShape(6.dp)) { Text(stringResource(R.string.theme_load)) }
+                vm.error?.let { Text(stringResource(it.message, it.arg), color = PosError, fontSize = 13.sp) }
             }
         }
         ViewChoice(vm.asList, vm::setList)

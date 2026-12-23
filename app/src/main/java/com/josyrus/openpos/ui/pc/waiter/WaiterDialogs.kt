@@ -18,7 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.josyrus.openpos.domain.waiter.CustomerRequest
 import com.josyrus.openpos.domain.waiter.WaiterTable
 import com.josyrus.openpos.ui.components.HideNavigationBar
-import com.josyrus.openpos.ui.theme.PosError
+import com.josyrus.openpos.ui.theme.PosDanger
 
 /** Abrir una mesa libre: cuántos comensales (hasta sus lugares). */
 @Composable
@@ -49,7 +49,7 @@ fun RemoveRequestLineDialog(r: CustomerRequest, i: Int, onDismiss: () -> Unit, o
         text = { Text(l?.let { "${it.qty} × ${it.title}" + (if (it.note.isEmpty()) "" else " (${it.note})") +
             (if (r.lines.size == 1) stringResource(R.string.waiter_last_dish_hint) else "") }.orEmpty()) },
         confirmButton = { HideNavigationBar()
-            Button(colors = ButtonDefaults.buttonColors(containerColor = PosError), onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
+            Button(colors = ButtonDefaults.buttonColors(containerColor = PosDanger), onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )

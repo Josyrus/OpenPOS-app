@@ -24,6 +24,7 @@ import com.josyrus.openpos.ui.pc.login.PcLoginScreen
 import com.josyrus.openpos.ui.pc.scan.ScanScreen
 import com.josyrus.openpos.ui.pc.settings.PcSettingsScreen
 import com.josyrus.openpos.ui.pc.waiter.WaiterScreen
+import com.josyrus.openpos.ui.pc.cook.CookScreen
 import com.josyrus.openpos.ui.theme.PosBackground
 import com.josyrus.openpos.ui.theme.PosMuted
 
@@ -49,7 +50,8 @@ fun PcApp(onUseLocal: () -> Unit) {
             else -> {
                 LaunchedEffect(vm.token) { vm.detectStoreType() }
                 when (vm.restaurant) {
-                    true -> ScreenScope("waiter-${vm.token}") { WaiterScreen(vm.api, vm.waiterOrders, onLoggedOut = { vm.setSession("", "") }) }
+                    true -> if (vm.cook) ScreenScope("cook-${vm.token}") { CookScreen(vm.api, onLoggedOut = { vm.setSession("", "") }) }
+                        else ScreenScope("waiter-${vm.token}") { WaiterScreen(vm.api, vm.waiterOrders, onLoggedOut = { vm.setSession("", "") }) }
                     false -> ScreenScope("scan-${vm.token}") { ScanScreen(vm.api, vm.userName, onLoggedOut = { vm.setSession("", "") }) }
                     null -> Text(stringResource(R.string.pc_connecting_to_pos), color = PosMuted, modifier = Modifier.padding(16.dp))
                 }

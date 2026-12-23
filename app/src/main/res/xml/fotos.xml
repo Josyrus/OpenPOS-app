@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Carpeta temporal donde la cámara deja la foto del producto antes de mandarla al POS. -->
+<!-- Carpetas temporales: la foto de la cámara antes de guardarla, y el ticket que se comparte. -->
 <paths>
     <cache-path name="fotos" path="fotos/" />
+    <cache-path name="tickets" path="tickets/" />
 </paths>

@@ -11,6 +11,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.josyrus.openpos.i18n.AppLanguage
+import com.josyrus.openpos.store.checkForUpdate
 import com.josyrus.openpos.ui.app.AppRoot
 import com.josyrus.openpos.ui.theme.OpenPOSTheme
 
@@ -34,5 +35,6 @@ class MainActivity : ComponentActivity() {
         val container = (application as OpenPosApp).container
         container.theme.applySaved(container.prefs.appMode)
         setContent { OpenPOSTheme { AppRoot() } }
+        if (savedInstanceState == null) checkForUpdate(this)
     }
 }
