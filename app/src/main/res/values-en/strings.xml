@@ -5,7 +5,7 @@
     <string name="chooser_change_later">You can change it later; each mode keeps its data.</string>
     <string name="chooser_choose">Choose</string>
     <string name="chooser_local_mode">Only on this phone</string>
-    <string name="chooser_local_mode_hint">Full store here: sell, charge, cash cut, products, users and Bluetooth printer. No PC.</string>
+    <string name="chooser_local_mode_hint">Full store here: sell, charge, cash count, products, users and Bluetooth printer. No PC.</string>
     <string name="chooser_pc_mode">Connected to another device (PC or phone)</string>
     <string name="chooser_pc_mode_hint">Connects to desktop OpenPOS or to the restaurant\'s main phone, on the same wifi.</string>
     <string name="chooser_title">How will you use the app?</string>
@@ -55,10 +55,10 @@
     <string name="common_username">Username</string>
 
     <string name="cut_cash_counted">Cash counted</string>
-    <string name="cut_do_cash_cut">Do cash cut</string>
+    <string name="cut_do_cash_cut">Do cash count</string>
     <string name="cut_exactly_balanced">Exactly balanced.</string>
     <string name="cut_over">%1$s over.</string>
-    <string name="cut_previous_cash_cuts">Previous cash cuts</string>
+    <string name="cut_previous_cash_cuts">Previous cash counts</string>
     <string name="cut_sales_counted">%1$s sales · expected %2$s · counted %3$s</string>
     <string name="cut_short">%1$s short.</string>
 
@@ -91,7 +91,7 @@
     <string name="pc_settings_fingerprint_hint">64 letters and numbers; shown as \"Fingerprint\" on the POS</string>
     <string name="pc_settings_hide">Hide</string>
     <string name="pc_settings_ip">POS local IP</string>
-    <string name="pc_settings_local_mode_hint">Full store without a PC: sales, products, users and cash cut</string>
+    <string name="pc_settings_local_mode_hint">Full store without a PC: sales, products, users and cash count</string>
     <string name="pc_settings_manual_hint">Enter only the IP (without http://), the port, the code and the full fingerprint.</string>
     <string name="pc_settings_port">Port</string>
     <string name="pc_settings_qr_hint">Scan the POS QR code: Store settings → Phone scanner → Show QR code (only the administrator sees it). Or copy the data by hand.</string>
@@ -200,7 +200,7 @@
     <string name="scanner_turn_off_flash">Turn off flash</string>
     <string name="scanner_turn_on_flash">Turn on flash</string>
 
-    <string name="section_cut">Cash cut</string>
+    <string name="section_cut">Cash count</string>
     <string name="section_log_out">Log out</string>
     <string name="section_new_store">New store</string>
     <string name="section_products">Products</string>
@@ -267,11 +267,11 @@
     <string name="users_active">Active (can sign in)</string>
     <string name="users_delete">Delete</string>
     <string name="users_delete_confirm">Delete %1$s?</string>
-    <string name="users_delete_hint">Only possible if they have no sales or cash cuts.</string>
+    <string name="users_delete_hint">Only possible if they have no sales or cash counts.</string>
     <string name="users_delete_user">Delete user</string>
     <string name="users_edit_user">Edit user</string>
     <string name="users_full_name">Full name</string>
-    <string name="users_has_sales_cannot_delete">They have recorded sales or cash cuts: deactivate them instead of deleting.</string>
+    <string name="users_has_sales_cannot_delete">They have recorded sales or cash counts: deactivate them instead of deleting.</string>
     <string name="users_inactive">inactive</string>
     <string name="users_new_password">New password (empty = keep)</string>
     <string name="users_new_user">New user</string>
@@ -496,7 +496,7 @@
     <string name="customers_rfc_invalid">The tax ID isn\'t valid</string>
     <string name="customers_save">Save customer</string>
     <string name="cut_amount">Amount</string>
-    <string name="cut_blind_hint">Blind cut: count the cash and enter what\'s there. The difference shows when you finish.</string>
+    <string name="cut_blind_hint">Blind cash count: count the cash and enter what\'s there. The difference shows when you finish.</string>
     <string name="cut_cash_in">Cash in</string>
     <string name="cut_cash_in_drawer">Opening cash</string>
     <string name="cut_cash_out">Cash out</string>
@@ -537,7 +537,7 @@
     <string name="games_truths">Truths</string>
     <string name="logs_authorizations">Authorizations</string>
     <string name="logs_cash">Cash movements</string>
-    <string name="logs_cuts">Cash cuts</string>
+    <string name="logs_cuts">Cash counts</string>
     <string name="logs_deletions">Deletions</string>
     <string name="logs_sales">Sales</string>
     <string name="logs_stock">Stock received</string>
@@ -596,8 +596,8 @@
     <string name="perm_cfg_telegram">Telegram settings</string>
     <string name="perm_customers">Add and edit customers</string>
     <string name="perm_customers_delete">Delete customers</string>
-    <string name="perm_cut">Do the cash cut</string>
-    <string name="perm_cut_expected">See the expected amount in a blind cut</string>
+    <string name="perm_cut">Do the cash count</string>
+    <string name="perm_cut_expected">See the expected amount in a blind cash count</string>
     <string name="perm_discount">Give discounts</string>
     <string name="perm_group_admin">Administration</string>
     <string name="perm_group_catalog">Catalog</string>
@@ -721,8 +721,8 @@
     <string name="sell_remove_action">Remove from the ticket</string>
     <string name="sell_subtotal">Subtotal %1$s · discounts −%2$s</string>
     <string name="settings_bank">Bank</string>
-    <string name="settings_blind_cut">Blind cash cut</string>
-    <string name="settings_blind_cut_hint">Whoever does the cut doesn\'t see how much there should be until they save the count.</string>
+    <string name="settings_blind_cut">Blind cash count</string>
+    <string name="settings_blind_cut_hint">Whoever does the cash count doesn\'t see how much there should be until they save the count.</string>
     <string name="settings_clabe">CLABE (18 digits)</string>
     <string name="settings_codi_hint">Choose the screenshot of the payment QR from your bank app. It\'s shown when charging by transfer.</string>
     <string name="settings_codi_not_found">No QR was found in the image</string>
@@ -746,7 +746,7 @@
     <string name="settings_sections_hint">Turn off what your store doesn\'t use. What\'s saved is kept.</string>
     <string name="settings_store_detail">Name, logo, ticket and sections</string>
     <string name="settings_telegram">Telegram notices</string>
-    <string name="settings_telegram_detail">Cash cuts, cash out, authorizations and stock</string>
+    <string name="settings_telegram_detail">Cash counts, cash out, authorizations and stock</string>
     <string name="settings_ticket_data">Ticket details</string>
     <string name="settings_transfer">Transfer</string>
     <string name="settings_wifi_name">Network name</string>

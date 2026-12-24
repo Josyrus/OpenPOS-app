@@ -1,0 +1,22 @@
+OpenPOS convierte tu teléfono en la caja de tu negocio. Es software libre, sin anuncios ni cuentas, y tus datos se guardan en tu teléfono.
+
+Funciona de dos maneras:
+
+• Solo en el teléfono: una tienda completa sin computadora.
+• Con la computadora: el teléfono escanea para OpenPOS de escritorio, suma inventario, registra devoluciones y toma pedidos de las mesas por el wifi del negocio.
+
+VENTAS
+• Productos por pieza o por kilo, con escáner de código de barras
+• Efectivo, tarjeta, transferencia, vales o pago mixto (el cobro con tarjeta se hace en tu terminal)
+• Descuentos, promociones, clientes, pedidos y cotizaciones
+
+CAJA E INVENTARIO
+• Apertura, entradas, salidas y corte de caja
+• Existencias, categorías e importación por CSV
+• Usuarios con permisos y estadísticas
+
+RESTAURANTE
+• Mesas, cuentas divididas y pantalla de cocina
+• Menú web para que los clientes pidan desde su mesa
+
+Imprime en impresoras Bluetooth ESC/POS y Phomemo M110. En español, inglés, portugués, francés y chino.

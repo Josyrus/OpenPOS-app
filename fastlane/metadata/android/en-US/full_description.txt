@@ -1,0 +1,22 @@
+OpenPOS turns your phone into your business's till. It is free software, with no ads or accounts, and your data stays on your phone.
+
+It works in two ways:
+
+• Phone only: a complete shop without a computer.
+• With a computer: the phone scans for the OpenPOS desktop program, adds stock, records returns and takes table orders over your local Wi-Fi.
+
+SALES
+• Items by piece or by weight, with a barcode scanner
+• Cash, card, bank transfer, vouchers or mixed payment (cards are charged on your own terminal)
+• Discounts, promotions, customers, orders and quotes
+
+CASH AND STOCK
+• Opening float, cash in, cash out and end-of-shift count
+• Stock, categories and CSV import
+• Users with permissions, and statistics
+
+RESTAURANT
+• Tables, split bills and a kitchen screen
+• Web menu so customers can order from their table
+
+Prints on ESC/POS and Phomemo M110 Bluetooth printers. In Spanish, English, Portuguese, French and Chinese.
