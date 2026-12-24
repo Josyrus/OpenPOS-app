@@ -1,0 +1,2 @@
+- Ícono nuevo de la app.
+- Nueva sección "Acerca de" en los ajustes: versión, enlaces del proyecto y créditos.

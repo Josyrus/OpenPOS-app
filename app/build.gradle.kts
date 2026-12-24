@@ -15,8 +15,8 @@ android {
         applicationId = "com.josyrus.openpos"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2 // sube en cada versión publicada
+        versionName = rootProject.file("VERSION").readText().trim()
     }
 
     // Llave de firma: keystore.properties no está en git; sin él, release sale sin firmar

@@ -2,6 +2,7 @@ package com.josyrus.openpos.ui.pc.settings
 
 import androidx.compose.ui.res.stringResource
 import com.josyrus.openpos.R
+import com.josyrus.openpos.ui.components.About
 import com.josyrus.openpos.ui.components.LanguageChoice
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -139,5 +140,6 @@ fun PcSettingsScreen(initial: PosConfig, onUseLocal: () -> Unit, sessionUser: St
         LanguageChoice()
         ScreenScope("printers") { PrinterTabs() }
         ModeSwitchCard(stringResource(R.string.pc_settings_use_local), stringResource(R.string.pc_settings_local_mode_hint), onUseLocal)
+        About()
     }
 }

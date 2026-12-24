@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Hermano de ../OpenPOS/icon.svg: misma cadena rota, con un teléfono en lugar de la caja.
+       El del lanzador es app/src/main/res/drawable/ic_launcher_foreground.xml: si cambia uno, cambia el otro. -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#ef6c00"/>
+  <g>
+    <!-- Teléfono: bocina, pantalla con las teclas de la caja y botón de inicio -->
+    <path d="M88 26h80a18 18 0 0 1 18 18v168a18 18 0 0 1-18 18H88a18 18 0 0 1-18-18V44a18 18 0 0 1 18-18z" fill="#fff"/>
+    <path d="M116 42h24" stroke="#ef6c00" stroke-width="7" stroke-linecap="round"/>
+    <path d="M70 58h116M70 198h116" stroke="#ef6c00" stroke-width="5"/>
+    <path d="M88 80h16M120 80h16M152 80h16" stroke="#ef6c00" stroke-width="9" stroke-linecap="round"/>
+    <path d="M128 207a7 7 0 1 0 0 14a7 7 0 1 0 0-14z" fill="#ef6c00"/>
+    <!-- Fragmentos desprendidos de la cadena -->
+    <path d="M112 121l14-7 4 13-11 6zM131 137l14-5 1 13-11 6zM111 145l12 2-2 12-11-3zM134 106l9 4-7 7zM126 157l9-3-1 11zM144 157l9 5-10 4zM106 165l8 1-6 6z" fill="#ef6c00"/>
+    <path d="M42 95l12-6 3 11-9 5zM27 108l8-3-1 9zM54 75l8 3-7 6zM201 89l12 6-7 9-8-5zM222 105l8 5-8 3zM197 74l7 1-3 7z" fill="#fff"/>
+    <!-- Cadena: primero el borde que la separa del teléfono, luego la cadena -->
+    <g fill="#ef6c00" stroke="#ef6c00" stroke-width="18" stroke-linecap="round">
+      <g transform="rotate(-14 40 140)">
+        <rect x="22" y="127" width="40" height="26" rx="13"/>
+        <path d="M48 140h22M90 124l-9 3a13 13 0 0 0 2 26h5"/>
+      </g>
+      <g transform="rotate(14 216 140)">
+        <rect x="194" y="127" width="40" height="26" rx="13"/>
+        <path d="M208 140h-22M166 124l9 3a13 13 0 0 1-2 26h-5"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+      <g transform="rotate(-14 40 140)">
+        <rect x="22" y="127" width="40" height="26" rx="13"/>
+        <path d="M48 140h22M90 124l-9 3a13 13 0 0 0 2 26h5"/>
+      </g>
+      <g transform="rotate(14 216 140)">
+        <rect x="194" y="127" width="40" height="26" rx="13"/>
+        <path d="M208 140h-22M166 124l9 3a13 13 0 0 1-2 26h-5"/>
+      </g>
+    </g>
+  </g>
+</svg>

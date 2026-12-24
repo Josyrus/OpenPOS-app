@@ -227,6 +227,15 @@
     <string name="sell_sale_saved">销售 %1$s 已保存</string>
     <string name="sell_total">合计：%1$s</string>
 
+    <string name="settings_about">关于</string>
+    <string name="settings_about_app_code">应用源代码</string>
+    <string name="settings_about_author">作者</string>
+    <string name="settings_about_credits">致谢</string>
+    <string name="settings_about_description">面向商店和餐厅的免费收银系统。自由软件，采用 GPL v3 或更高版本许可证。</string>
+    <string name="settings_about_desktop">OpenPOS 电脑版</string>
+    <string name="settings_about_detail">版本、链接和致谢</string>
+    <string name="settings_about_soon">即将推出</string>
+    <string name="settings_about_website">网站</string>
     <string name="settings_back">← 设置</string>
     <string name="settings_choose_image">选择图片</string>
     <string name="settings_color">颜色</string>

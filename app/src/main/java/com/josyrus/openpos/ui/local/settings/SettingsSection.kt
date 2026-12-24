@@ -33,6 +33,7 @@ import com.josyrus.openpos.domain.model.LocalUser
 import com.josyrus.openpos.domain.model.Perm
 import com.josyrus.openpos.ui.common.ScreenScope
 import com.josyrus.openpos.ui.common.appContainer
+import com.josyrus.openpos.ui.components.About
 import com.josyrus.openpos.ui.components.LanguageChoice
 import com.josyrus.openpos.ui.components.Panel
 import com.josyrus.openpos.ui.local.components.Gate
@@ -52,6 +53,7 @@ private val subs = listOf(
     Sub("menu", R.string.settings_menu, R.string.settings_menu_detail, R.drawable.ic_device_gamepad_2, Perm.CFG_STORE or Perm.CFG_GAMES),
     Sub("telegram", R.string.settings_telegram, R.string.settings_telegram_detail, R.drawable.ic_brand_telegram, Perm.CFG_TELEGRAM),
     Sub("idioma", R.string.common_language, R.string.common_language_saved_hint, R.drawable.ic_language, 0),
+    Sub("acerca", R.string.settings_about, R.string.settings_about_detail, R.drawable.ic_file_text, 0),
 )
 
 /** Ajustes: una lista de subsecciones; cada una abre con "← Ajustes" arriba ("atrás" también regresa). */
@@ -81,6 +83,7 @@ fun SettingsSection(user: LocalUser, onUsePc: () -> Unit) {
             when (sub.key) {
                 "impresoras" -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { PrinterTabs() }
                 "idioma" -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) { LanguageChoice() }
+                "acerca" -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) { About() }
                 else -> {
                     // El menú web junta dos permisos: basta uno, y cada quien ve solo su parte.
                     val perm = if (sub.key == "menu" && !user.role.has(Perm.CFG_STORE)) Perm.CFG_GAMES else if (sub.key == "menu") Perm.CFG_STORE else sub.any

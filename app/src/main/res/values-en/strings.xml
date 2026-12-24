@@ -227,6 +227,15 @@
     <string name="sell_sale_saved">Sale %1$s saved</string>
     <string name="sell_total">Total: %1$s</string>
 
+    <string name="settings_about">About</string>
+    <string name="settings_about_app_code">App code</string>
+    <string name="settings_about_author">Author</string>
+    <string name="settings_about_credits">Credits</string>
+    <string name="settings_about_description">Free point of sale for shops and restaurants. Free software under the GPL v3 license or later.</string>
+    <string name="settings_about_desktop">OpenPOS for computers</string>
+    <string name="settings_about_detail">Version, links and credits</string>
+    <string name="settings_about_soon">Coming soon</string>
+    <string name="settings_about_website">Website</string>
     <string name="settings_back">← Settings</string>
     <string name="settings_choose_image">Choose image</string>
     <string name="settings_color">Color</string>

@@ -1,0 +1,2 @@
+- New app icon.
+- New "About" section in settings: version, project links and credits.

@@ -230,6 +230,15 @@
     <string name="sell_sale_saved">Venta %1$s guardada</string>
     <string name="sell_total">Total: %1$s</string>
 
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_about_app_code">Código de la app</string>
+    <string name="settings_about_author">Autor</string>
+    <string name="settings_about_credits">Créditos</string>
+    <string name="settings_about_description">Punto de venta gratuito para tiendas y restaurantes. Software libre con licencia GPL v3 o posterior.</string>
+    <string name="settings_about_desktop">OpenPOS para computadora</string>
+    <string name="settings_about_detail">Versión, enlaces y créditos</string>
+    <string name="settings_about_soon">Próximamente</string>
+    <string name="settings_about_website">Página web</string>
     <string name="settings_back">← Ajustes</string>
     <string name="settings_choose_image">Elegir imagen</string>
     <string name="settings_color">Color</string>
