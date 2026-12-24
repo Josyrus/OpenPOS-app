@@ -1,0 +1,30 @@
+Categories:
+  - Finance Manager
+  - Inventory
+License: GPL-3.0-or-later
+AuthorName: josyrus
+WebSite: https://josyrus.github.io/OpenPOS-Page
+SourceCode: https://github.com/josyrus/OpenPOS-app
+IssueTracker: https://github.com/josyrus/OpenPOS-app/issues
+
+AutoName: OpenPOS
+
+RepoType: git
+Repo: https://github.com/josyrus/OpenPOS-app.git
+
+Builds:
+  - versionName: 1.0.1
+    versionCode: 2
+    commit: bb987f062e6f2b80315387c8ffc26e89094f72d2
+    subdir: app
+    gradle:
+      - fdroid
+    rm:
+      - gradle/gradle-daemon-jvm.properties
+    prebuild: sed -i -e '/foojay/d' ../settings.gradle.kts
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: app/build.gradle.kts|versionCode = (\d+)|VERSION|(.+)
+CurrentVersion: 1.0.1
+CurrentVersionCode: 2
